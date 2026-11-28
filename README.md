@@ -2,7 +2,7 @@
 
 Le bot analyse les matchs de football des cinq grands championnats européens, de la Ligue des champions et de l’Europa League. Il examine les tirs totaux, les corners, les cartons, les tirs cadrés par équipe et les tirs cadrés par joueur. Les marchés de tirs cadrés sont actifs pour commencer à enregistrer leurs résultats.
 
-Les probabilités et cotes affichées sont des estimations du modèle, pas des cotes de bookmaker ni une garantie de rentabilité.
+Les probabilités et cotes affichées sont des estimations du modèle, pas des cotes de bookmaker ni une garantie de rentabilité. Les tirs cadrés joueurs sont temporairement désactivés en publication : leur calibration historique est insuffisante. Les tirs cadrés équipe nécessitent désormais au moins 10 observations et une probabilité modèle d'au moins 75 %.
 
 ## Lancer les pronostics
 
@@ -30,6 +30,7 @@ Les tests hors ligne s’exécutent automatiquement à chaque push ou pull reque
 Pour les exécuter localement :
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python -m unittest -v test_pure_functions.py test_bot_modes.py test_sportapi_bot.py test_sportapi_dry_run_preflight.py test_api_football_fallback.py test_tracking_api_football.py test_probability_model.py test_provider_cascade.py
+python -m pytest -q
 ```

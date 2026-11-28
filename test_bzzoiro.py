@@ -33,6 +33,8 @@ TRACK_ONLY = os.getenv("TRACK_ONLY", "0").lower() in {"1", "true", "yes"}
 API_FOOTBALL_DIAGNOSTIC = os.getenv("API_FOOTBALL_DIAGNOSTIC", "0").lower() in {"1", "true", "yes"}
 SOURCE_FALLBACK_ENABLED = os.getenv("ENABLE_SOURCE_FALLBACK", "0").lower() in {"1", "true", "yes"}
 PUBLISH_TEAM_SOT = os.getenv("PUBLISH_TEAM_SOT", "1").lower() in {"1", "true", "yes"}
+# Le marché joueur est suspendu jusqu'à recalibration : 50 % de réussite pour 78 % annoncés.
+PUBLISH_PLAYER_SOT = os.getenv("PUBLISH_PLAYER_SOT", "0").lower() in {"1", "true", "yes"}
 BASE = "https://sports.bzzoiro.com/api/v2"
 headers = {"Authorization": f"Token {TOKEN}"}
 MODEL_VERSION = "v2.7-last-lineup-all-markets"
@@ -41,11 +43,11 @@ DATA_COLLECTION_ERRORS = []
 def utc_date():
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-if (not TOKEN and not API_FOOTBALL_DIAGNOSTIC and not SOURCE_FALLBACK_ENABLED) or (
-    not DRY_RUN and not TRACK_ONLY and not API_FOOTBALL_DIAGNOSTIC and not all([TG_TOKEN, TG_CHAT])
-):
-    print("❌ Secrets manquants")
-    exit(1)
+def _require_runtime_secrets():
+    if (not TOKEN and not API_FOOTBALL_DIAGNOSTIC and not SOURCE_FALLBACK_ENABLED) or (
+        not DRY_RUN and not TRACK_ONLY and not API_FOOTBALL_DIAGNOSTIC and not all([TG_TOKEN, TG_CHAT])
+    ):
+        raise SystemExit("❌ Secrets manquants")
 
 # --- FILTRE DES CHAMPIONNATS ---
 LIGUES_AUTORISEES = {
@@ -576,6 +578,7 @@ def get_players_sot_history(team_id, league_id=None):
     return weighted_players
 
 def main():
+    _require_runtime_secrets()
     if API_FOOTBALL_DIAGNOSTIC:
         import json
         print("🔬 Diagnostic API-Football uniquement : aucun Telegram, aucun pronostic")
@@ -875,15 +878,15 @@ def main():
         # ============================================
         # 5. JOUEURS (historique v2 par player_id et minutes jouées)
         # ============================================
-        h_players = get_players_sot_history(home_id, l_id)
-        a_players = get_players_sot_history(away_id, l_id)
-        all_players = {**h_players, **a_players}
-
-        # Sans composition du jour ni dernière composition officielle, on ne
-        # peut pas valider le temps de jeu : aucun marché joueur n'est publié.
-        if not starters:
+        # Le marché joueur reste désactivé par défaut tant que sa calibration
+        # n'est pas redevenue exploitable. Le suivi historique est conservé,
+        # mais aucune nouvelle sélection joueur n'est publiée.
+        if PUBLISH_PLAYER_SOT and starters:
+            h_players = get_players_sot_history(home_id, l_id)
+            a_players = get_players_sot_history(away_id, l_id)
+            all_players = {**h_players, **a_players}
+        else:
             all_players = {}
-
         for p_name, player_profile in all_players.items():
             if starters and player_profile.get("player_id") not in starters:
                 continue

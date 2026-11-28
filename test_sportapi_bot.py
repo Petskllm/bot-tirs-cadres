@@ -17,9 +17,9 @@ class SportAPIBotModeTests(unittest.TestCase):
                  "home_id": 11, "away_id": 12, "home_team": "Home", "away_team": "Away",
                  "kickoff_utc": "2026-11-26T18:00:00Z"}
         home_shots = {"total_shots": {"average": 16, "variance": 2, "samples": 10},
-                      "shots_on_target": {"average": 5, "variance": 1, "samples": 10}}
+                      "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
         away_shots = {"total_shots": {"average": 15, "variance": 2, "samples": 10},
-                      "shots_on_target": {"average": 5, "variance": 1, "samples": 10}}
+                      "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
         cards = {"yellow_cards": {"average": 3, "variance": 1, "samples": 6},
                  "fouls": {"average": 14, "variance": 4, "samples": 6},
                  "sample_matches": 6, "top_card_players": [("Player A", 2)]}
@@ -51,7 +51,7 @@ class SportAPIBotModeTests(unittest.TestCase):
         match = {"id": 56, "status": "Scheduled", "league_id": 1,
                  "home_id": 11, "away_id": 12, "home_team": "Home", "away_team": "Away"}
         shot_profile = {"total_shots": {"average": 16, "variance": 2, "samples": 10},
-                        "shots_on_target": {"average": 5, "variance": 1, "samples": 10}}
+                        "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
         form_home = {"shots_for_5": 15.0, "shots_for_10": 14.0}
         form_away = {"shots_for_5": 12.0, "shots_for_10": 13.0}
         output = io.StringIO()
@@ -125,7 +125,7 @@ class SportAPIBotModeTests(unittest.TestCase):
         match = self.live_match()
         profile = {
             "total_shots": {"average": 16, "variance": 2, "samples": 10},
-            "shots_on_target": {"average": 5, "variance": 1, "samples": 10},
+            "shots_on_target": {"average": 6, "variance": 1, "samples": 10},
         }
         output = io.StringIO()
         events = []

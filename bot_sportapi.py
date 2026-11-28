@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from bot_modes import should_persist_results, should_send_telegram
-from model_rules import select_team_sot
+from model_rules import BZZOIRO_TEAM_SOT_MIN_SAMPLES, TEAM_SOT_MIN_PROBABILITY, select_team_sot
 from sportapi_provider import API_KEY, api_get, fixtures_on_date, get_team_card_profile, get_team_model_form, get_team_shot_profile, request_usage, sportapi_today
 import api_football_provider as api_football
 from tracking import build_reports, record_predictions, settle_pending
@@ -269,7 +269,13 @@ def main():
                     features = _market_features("tirs_cadres_equipe", league_code, home_form, away_form,
                                                  team_form=team_form, opponent_form=opponent_form)
                     model_p = model_probability(sot_model, features)
-                    selection = (3.5, model_p) if profile["average"] < 12 and model_p >= 0.65 else None
+                    selection = (
+                        (3.5, model_p)
+                        if profile["average"] < 12
+                        and profile.get("samples", 0) >= BZZOIRO_TEAM_SOT_MIN_SAMPLES
+                        and model_p >= TEAM_SOT_MIN_PROBABILITY
+                        else None
+                    )
                 else:
                     selection = select_team_sot(profile, line_probabilities) if profile else None
                 if selection:

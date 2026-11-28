@@ -297,18 +297,18 @@ class ShotOnTargetModelRulesTests(unittest.TestCase):
         return calculate
 
     def test_team_selector_uses_production_threshold_and_best_line(self):
-        profile = {"average": 11.99, "variance": 10, "samples": 8}
-        selected = select_team_sot(profile, self.probabilities({3.5: 0.65, 4.5: 0.72}))
-        self.assertEqual(selected, (4.5, 0.72))
+        profile = {"average": 11.99, "variance": 10, "samples": 10}
+        selected = select_team_sot(profile, self.probabilities({3.5: 0.75, 4.5: 0.76}))
+        self.assertEqual(selected, (4.5, 0.76))
 
     def test_team_selector_can_reject_short_bzzoiro_history(self):
-        profile = {"average": 11, "variance": 10, "samples": 7}
+        profile = {"average": 11, "variance": 10, "samples": 9}
         self.assertIsNone(select_team_sot(
-            profile, self.probabilities({3.5: 0.8, 4.5: 0.75}), min_samples=8
+            profile, self.probabilities({3.5: 0.8, 4.5: 0.76}), min_samples=10
         ))
 
     def test_team_selector_rejects_mean_at_cutoff_and_probability_below_cutoff(self):
-        probability_fn = self.probabilities({3.5: 0.649, 4.5: 0.64})
+        probability_fn = self.probabilities({3.5: 0.749, 4.5: 0.74})
         self.assertIsNone(select_team_sot(
             {"average": 12, "variance": 10, "samples": 8}, probability_fn
         ))
