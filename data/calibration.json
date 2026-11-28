@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-11-27T19:31:23.193003+00:00",
+  "generated_at": "2026-11-28T17:22:02.545710+00:00",
   "markets": {
+    "bzzoiro:cartons_over_3_5": {
+      "70-79%": {
+        "predictions": 1,
+        "hit_rate": 1.0,
+        "average_probability": 0.7349
+      }
+    },
+    "bzzoiro:cartons_under_4_5": {
+      "60-69%": {
+        "predictions": 1,
+        "hit_rate": 0.0,
+        "average_probability": 0.6671
+      }
+    },
     "bzzoiro:corners": {
       "60-69%": {
         "predictions": 5,
@@ -20,14 +34,14 @@
         "average_probability": 0.6732
       },
       "70-79%": {
-        "predictions": 9,
-        "hit_rate": 0.6667,
-        "average_probability": 0.778
+        "predictions": 10,
+        "hit_rate": 0.6,
+        "average_probability": 0.7737
       },
       "80-89%": {
-        "predictions": 13,
-        "hit_rate": 0.6923,
-        "average_probability": 0.8535
+        "predictions": 14,
+        "hit_rate": 0.6429,
+        "average_probability": 0.8524
       },
       "90-99%": {
         "predictions": 9,
@@ -37,14 +51,14 @@
     },
     "bzzoiro:tirs_cadres_joueur": {
       "70-79%": {
-        "predictions": 17,
-        "hit_rate": 0.4118,
-        "average_probability": 0.7369
+        "predictions": 19,
+        "hit_rate": 0.4211,
+        "average_probability": 0.7373
       },
       "80-89%": {
-        "predictions": 8,
-        "hit_rate": 0.5,
-        "average_probability": 0.818
+        "predictions": 9,
+        "hit_rate": 0.5556,
+        "average_probability": 0.8189
       },
       "90-99%": {
         "predictions": 3,

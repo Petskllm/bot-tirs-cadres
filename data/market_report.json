@@ -1,7 +1,29 @@
 {
-  "generated_at": "2026-11-27T19:31:23.193003+00:00",
-  "settled_predictions": 84,
+  "generated_at": "2026-11-28T17:22:02.545710+00:00",
+  "settled_predictions": 91,
   "markets": {
+    "bzzoiro:cartons_over_3_5": {
+      "predictions": 1,
+      "wins": 1,
+      "hit_rate": 1.0,
+      "average_probability": 0.7349,
+      "calibration_gap": 0.2651,
+      "brier_score": 0.0703,
+      "log_loss": 0.3081,
+      "prevalence_baseline_brier": 0.0,
+      "brier_skill_vs_prevalence": null
+    },
+    "bzzoiro:cartons_under_4_5": {
+      "predictions": 1,
+      "wins": 0,
+      "hit_rate": 0.0,
+      "average_probability": 0.6671,
+      "calibration_gap": -0.6671,
+      "brier_score": 0.445,
+      "log_loss": 1.0999,
+      "prevalence_baseline_brier": 0.0,
+      "brier_skill_vs_prevalence": null
+    },
     "bzzoiro:corners": {
       "predictions": 14,
       "wins": 9,
@@ -14,26 +36,26 @@
       "brier_skill_vs_prevalence": -0.0345
     },
     "bzzoiro:tirs_cadres_equipe": {
-      "predictions": 36,
+      "predictions": 38,
       "wins": 25,
-      "hit_rate": 0.6944,
-      "average_probability": 0.8335,
-      "calibration_gap": -0.139,
-      "brier_score": 0.195,
-      "log_loss": 0.5584,
-      "prevalence_baseline_brier": 0.2122,
-      "brier_skill_vs_prevalence": 0.081
+      "hit_rate": 0.6579,
+      "average_probability": 0.831,
+      "calibration_gap": -0.1731,
+      "brier_score": 0.2175,
+      "log_loss": 0.6119,
+      "prevalence_baseline_brier": 0.2251,
+      "brier_skill_vs_prevalence": 0.0338
     },
     "bzzoiro:tirs_cadres_joueur": {
-      "predictions": 28,
-      "wins": 14,
-      "hit_rate": 0.5,
-      "average_probability": 0.7834,
-      "calibration_gap": -0.2834,
-      "brier_score": 0.309,
-      "log_loss": 0.8244,
-      "prevalence_baseline_brier": 0.25,
-      "brier_skill_vs_prevalence": -0.2359
+      "predictions": 31,
+      "wins": 16,
+      "hit_rate": 0.5161,
+      "average_probability": 0.782,
+      "calibration_gap": -0.2658,
+      "brier_score": 0.3019,
+      "log_loss": 0.8092,
+      "prevalence_baseline_brier": 0.2497,
+      "brier_skill_vs_prevalence": -0.2088
     },
     "bzzoiro:total_tirs": {
       "predictions": 6,
