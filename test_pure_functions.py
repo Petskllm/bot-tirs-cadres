@@ -308,7 +308,7 @@ class ShotOnTargetModelRulesTests(unittest.TestCase):
         ))
 
     def test_team_selector_rejects_mean_at_cutoff_and_probability_below_cutoff(self):
-        probability_fn = self.probabilities({3.5: 0.749, 4.5: 0.74})
+        probability_fn = self.probabilities({3.5: 0.719, 4.5: 0.71})
         self.assertIsNone(select_team_sot(
             {"average": 12, "variance": 10, "samples": 8}, probability_fn
         ))

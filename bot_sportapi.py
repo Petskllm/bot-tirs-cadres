@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from bot_modes import should_persist_results, should_send_telegram
-from model_rules import BZZOIRO_TEAM_SOT_MIN_SAMPLES, TEAM_SOT_MIN_PROBABILITY, select_team_sot
+from model_rules import BZZOIRO_TEAM_SOT_MIN_SAMPLES, MIN_PUBLISH_ODDS, TEAM_SOT_MIN_PROBABILITY, select_team_sot
 from sportapi_provider import API_KEY, api_get, fixtures_on_date, get_team_card_profile, get_team_model_form, get_team_shot_profile, request_usage, sportapi_today
 import api_football_provider as api_football
 from tracking import build_reports, record_predictions, settle_pending
@@ -252,7 +252,7 @@ def main():
                     under = 0.5 + (under - 0.5) * confidence
                 label, probability = max((("+27", over), ("-27", under)), key=lambda x: x[1])
                 odds = round(1 / probability * 1.04, 2) if probability else None
-                if samples >= 6 and probability >= 0.65 and odds >= 1.28:
+                if samples >= 6 and probability >= 0.65 and odds >= MIN_PUBLISH_ODDS:
                     picks_total.append(f"⚽ {title}\n  Total attendu : {total:.1f}\n  • +27 tirs : {over:.0%} | -27 tirs : {under:.0%}\n  • Sélection : {label} tirs — {probability:.0%} (Cote estimée : {odds})")
                     predictions.append({"event_id": fid, "source": source, "kickoff": kickoff,
                         "match": title, "market": "total_tirs", "selection": label, "line": 26.5,
@@ -281,6 +281,8 @@ def main():
                 if selection:
                     line, probability = selection
                     odds = round(1 / probability * 1.04, 2)
+                    if odds < MIN_PUBLISH_ODDS:
+                        continue
                     picks_sot.append(f"🎯 {title}\n  • {team_name} +{line} tirs cadrés : {probability:.0%} (Cote min : {odds})")
                     predictions.append({"event_id": fid, "source": source, "kickoff": kickoff,
                         "match": title, "market": "tirs_cadres_equipe", "selection": f"{team_name} +{line}",
@@ -308,7 +310,7 @@ def main():
                     features = _market_features("cartons", league_code, home_form, away_form)
                     probability = model_probability(cards_model, features)
                 odds = round(1 / probability * 1.04, 2) if probability else None
-                if probability >= CARDS_MIN_PROB:
+                if probability >= CARDS_MIN_PROB and odds >= MIN_PUBLISH_ODDS:
                     offender_text = "; ".join(filter(None, (f"{home_name}: {_top_player_text(hc)}", f"{away_name}: {_top_player_text(ac)}")))
                     context = f"\n  Fautes moyennes combinées (6 matchs) : {total_fouls:.1f} — contexte, non inclus dans le calcul"
                     if offender_text:

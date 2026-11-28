@@ -16,10 +16,10 @@ class SportAPIBotModeTests(unittest.TestCase):
         match = {"id": 55, "status": "Scheduled", "league_id": 1,
                  "home_id": 11, "away_id": 12, "home_team": "Home", "away_team": "Away",
                  "kickoff_utc": "2026-11-26T18:00:00Z"}
-        home_shots = {"total_shots": {"average": 16, "variance": 2, "samples": 10},
-                      "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
-        away_shots = {"total_shots": {"average": 15, "variance": 2, "samples": 10},
-                      "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
+        home_shots = {"total_shots": {"average": 14.5, "variance": 2, "samples": 10},
+                      "shots_on_target": {"average": 4.8, "variance": 1, "samples": 10}}
+        away_shots = {"total_shots": {"average": 14.5, "variance": 2, "samples": 10},
+                      "shots_on_target": {"average": 4.8, "variance": 1, "samples": 10}}
         cards = {"yellow_cards": {"average": 3, "variance": 1, "samples": 6},
                  "fouls": {"average": 14, "variance": 4, "samples": 6},
                  "sample_matches": 6, "top_card_players": [("Player A", 2)]}
@@ -50,8 +50,8 @@ class SportAPIBotModeTests(unittest.TestCase):
     def test_candidate_model_receives_home_away_form_and_league_in_dry_run(self):
         match = {"id": 56, "status": "Scheduled", "league_id": 1,
                  "home_id": 11, "away_id": 12, "home_team": "Home", "away_team": "Away"}
-        shot_profile = {"total_shots": {"average": 16, "variance": 2, "samples": 10},
-                        "shots_on_target": {"average": 6, "variance": 1, "samples": 10}}
+        shot_profile = {"total_shots": {"average": 14.5, "variance": 2, "samples": 10},
+                        "shots_on_target": {"average": 4.8, "variance": 1, "samples": 10}}
         form_home = {"shots_for_5": 15.0, "shots_for_10": 14.0}
         form_away = {"shots_for_5": 12.0, "shots_for_10": 13.0}
         output = io.StringIO()
@@ -63,7 +63,7 @@ class SportAPIBotModeTests(unittest.TestCase):
              patch.object(bot, "get_team_shot_profile", side_effect=[shot_profile, shot_profile]), \
              patch.object(bot, "get_team_model_form", side_effect=[form_home, form_away]), \
              patch.object(bot, "get_team_card_profile", return_value={}), \
-             patch.object(bot, "model_probability", return_value=0.8) as infer, \
+             patch.object(bot, "model_probability", return_value=0.72) as infer, \
              patch.object(bot, "record_predictions") as record, patch.object(bot, "_send_telegram") as send, \
              contextlib.redirect_stdout(output):
             bot.main()
@@ -71,7 +71,7 @@ class SportAPIBotModeTests(unittest.TestCase):
         self.assertEqual(features["league_E0"], 1.0)
         self.assertEqual(features["h_shots_for_5"], 15.0)
         self.assertEqual(features["a_shots_for_5"], 12.0)
-        self.assertIn("+27 tirs : 80%", output.getvalue())
+        self.assertIn("+27 tirs : 72%", output.getvalue())
         record.assert_not_called()
         send.assert_not_called()
 
@@ -124,8 +124,8 @@ class SportAPIBotModeTests(unittest.TestCase):
     def test_live_run_records_sends_then_settles_prior_predictions(self):
         match = self.live_match()
         profile = {
-            "total_shots": {"average": 16, "variance": 2, "samples": 10},
-            "shots_on_target": {"average": 6, "variance": 1, "samples": 10},
+            "total_shots": {"average": 14.5, "variance": 2, "samples": 10},
+            "shots_on_target": {"average": 4.8, "variance": 1, "samples": 10},
         }
         output = io.StringIO()
         events = []
@@ -139,7 +139,7 @@ class SportAPIBotModeTests(unittest.TestCase):
              patch.object(bot, "load_models", return_value={}), \
              patch.object(bot, "get_team_shot_profile", return_value=profile), \
              patch.object(bot, "get_team_card_profile", return_value={}), \
-             patch.object(bot, "line_probabilities", return_value=(0.75, 0.25)), \
+             patch.object(bot, "line_probabilities", return_value=(0.74, 0.26)), \
              patch.object(bot, "record_predictions", side_effect=lambda *_: events.append("record") or 2), \
              patch.object(bot, "build_reports", return_value={"settled_predictions": 3}), \
              patch.object(bot, "_send_telegram", side_effect=lambda *_: events.append("send")), \

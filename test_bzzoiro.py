@@ -10,6 +10,7 @@ from provider_diagnostics import retry_after_seconds, summarize_http_error
 from workflow_outputs import set_github_output
 from model_rules import (
     BZZOIRO_TEAM_SOT_MIN_SAMPLES,
+    MIN_PUBLISH_ODDS,
     cards_market_key,
     cards_selection_label,
     is_attacking_player,
@@ -753,7 +754,7 @@ def main():
                 best_label, best_prob = max(candidates, key=lambda item: item[1])
                 best_cote = round(1 / best_prob * 1.04, 2) if best_prob else None
 
-                if sample_count >= 6 and best_prob >= 0.65 and best_cote >= 1.28:
+                if sample_count >= 6 and best_prob >= 0.65 and best_cote >= MIN_PUBLISH_ODDS:
                     picks_total.append(
                         f"⚽ {match_title}\n"
                         f"  Total attendu : {match_total:.1f}\n"
@@ -791,6 +792,8 @@ def main():
                 if selection:
                     best_line, best_prob = selection
                     best_cote = round(1 / best_prob * 1.04, 2)
+                    if best_cote < MIN_PUBLISH_ODDS:
+                        continue
                     picks_cadres_eq.append(
                         f"⚽ {match_title}\n"
                         f"  • {team} +{best_line} : {best_prob:.0%} (Cote min : {best_cote})"
@@ -820,7 +823,7 @@ def main():
                 )
                 best_prob = own_corners_prob
                 best_cote = round(1 / best_prob * 1.04, 2) if best_prob else None
-                if best_prob >= 0.65 and best_cote >= 1.28:
+                if best_prob >= 0.65 and best_cote >= MIN_PUBLISH_ODDS:
                     confirmation = ""
                     if bzzoiro_corners_prob is not None:
                         confirmation = f" | Bzzoiro : {bzzoiro_corners_prob:.0%}"
@@ -861,6 +864,8 @@ def main():
                     selection = cards_selection_label(line, direction)
                     market = cards_market_key(line, direction)
                     cote = round(1 / probability * 1.04, 2)
+                    if cote < MIN_PUBLISH_ODDS:
+                        continue
                     verb = "Plus de" if direction == "over" else "Moins de"
                     picks_cartons.append(
                         f"🟨 {match_title}\n"
@@ -895,6 +900,9 @@ def main():
                 continue
             avg_sots = player_profile["average"]
             line, probability = selection
+            cote = round(1 / probability * 1.04, 2)
+            if cote < MIN_PUBLISH_ODDS:
+                continue
             if line == 0.5:
                 prob_05 = probability
                 cote = round(1 / prob_05 * 1.04, 2)

@@ -2,7 +2,7 @@
 
 Le bot analyse les matchs de football des cinq grands championnats européens, de la Ligue des champions et de l’Europa League. Il examine les tirs totaux, les corners, les cartons, les tirs cadrés par équipe et les tirs cadrés par joueur. Les marchés de tirs cadrés sont actifs pour commencer à enregistrer leurs résultats.
 
-Les probabilités et cotes affichées sont des estimations du modèle, pas des cotes de bookmaker ni une garantie de rentabilité. Les tirs cadrés joueurs sont temporairement désactivés en publication : leur calibration historique est insuffisante. Les tirs cadrés équipe nécessitent désormais au moins 10 observations et une probabilité modèle d'au moins 75 %.
+Les probabilités et cotes affichées sont des estimations du modèle, pas des cotes de bookmaker ni une garantie de rentabilité. Les tirs cadrés joueurs sont temporairement désactivés en publication : leur calibration historique est insuffisante. Les tirs cadrés équipe nécessitent désormais au moins 10 observations et une probabilité modèle d'au moins 72 %. Tous les pronostics publiés doivent aussi atteindre une cote estimée minimale de 1,40.
 
 ## Lancer les pronostics
 
