@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T17:22:02.545710+00:00",
+  "generated_at": "2026-11-29T12:33:25.155736+00:00",
   "markets": {
     "bzzoiro:cartons_over_3_5": {
       "70-79%": {
@@ -8,11 +8,28 @@
         "average_probability": 0.7349
       }
     },
+    "bzzoiro:cartons_under_3_5": {
+      "70-79%": {
+        "predictions": 1,
+        "hit_rate": 1.0,
+        "average_probability": 0.724
+      }
+    },
     "bzzoiro:cartons_under_4_5": {
       "60-69%": {
         "predictions": 1,
         "hit_rate": 0.0,
         "average_probability": 0.6671
+      },
+      "70-79%": {
+        "predictions": 2,
+        "hit_rate": 0.5,
+        "average_probability": 0.7619
+      },
+      "80-89%": {
+        "predictions": 1,
+        "hit_rate": 1.0,
+        "average_probability": 0.8695
       }
     },
     "bzzoiro:corners": {
@@ -29,14 +46,14 @@
     },
     "bzzoiro:tirs_cadres_equipe": {
       "60-69%": {
-        "predictions": 5,
-        "hit_rate": 0.2,
-        "average_probability": 0.6732
+        "predictions": 7,
+        "hit_rate": 0.2857,
+        "average_probability": 0.6701
       },
       "70-79%": {
-        "predictions": 10,
-        "hit_rate": 0.6,
-        "average_probability": 0.7737
+        "predictions": 11,
+        "hit_rate": 0.5455,
+        "average_probability": 0.7695
       },
       "80-89%": {
         "predictions": 14,
@@ -44,16 +61,16 @@
         "average_probability": 0.8524
       },
       "90-99%": {
-        "predictions": 9,
+        "predictions": 10,
         "hit_rate": 1.0,
-        "average_probability": 0.9491
+        "average_probability": 0.9502
       }
     },
     "bzzoiro:tirs_cadres_joueur": {
       "70-79%": {
-        "predictions": 19,
-        "hit_rate": 0.4211,
-        "average_probability": 0.7373
+        "predictions": 20,
+        "hit_rate": 0.45,
+        "average_probability": 0.7354
       },
       "80-89%": {
         "predictions": 9,
@@ -68,14 +85,14 @@
     },
     "bzzoiro:total_tirs": {
       "60-69%": {
-        "predictions": 2,
+        "predictions": 4,
         "hit_rate": 0.5,
-        "average_probability": 0.6592
+        "average_probability": 0.6676
       },
       "70-79%": {
-        "predictions": 4,
-        "hit_rate": 1.0,
-        "average_probability": 0.7273
+        "predictions": 5,
+        "hit_rate": 0.8,
+        "average_probability": 0.7243
       }
     }
   }
