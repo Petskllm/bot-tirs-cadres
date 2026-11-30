@@ -1,14 +1,24 @@
 {
-  "generated_at": "2026-11-29T12:33:25.155736+00:00",
+  "generated_at": "2026-11-30T14:59:35.876181+00:00",
   "markets": {
     "bzzoiro:cartons_over_3_5": {
-      "70-79%": {
+      "60-69%": {
         "predictions": 1,
         "hit_rate": 1.0,
-        "average_probability": 0.7349
+        "average_probability": 0.6523
+      },
+      "70-79%": {
+        "predictions": 2,
+        "hit_rate": 1.0,
+        "average_probability": 0.7314
       }
     },
     "bzzoiro:cartons_under_3_5": {
+      "60-69%": {
+        "predictions": 2,
+        "hit_rate": 0.0,
+        "average_probability": 0.6823
+      },
       "70-79%": {
         "predictions": 1,
         "hit_rate": 1.0,
@@ -22,9 +32,9 @@
         "average_probability": 0.6671
       },
       "70-79%": {
-        "predictions": 2,
-        "hit_rate": 0.5,
-        "average_probability": 0.7619
+        "predictions": 3,
+        "hit_rate": 0.6667,
+        "average_probability": 0.7429
       },
       "80-89%": {
         "predictions": 1,
@@ -34,9 +44,9 @@
     },
     "bzzoiro:corners": {
       "60-69%": {
-        "predictions": 5,
-        "hit_rate": 0.6,
-        "average_probability": 0.684
+        "predictions": 7,
+        "hit_rate": 0.5714,
+        "average_probability": 0.6758
       },
       "70-79%": {
         "predictions": 9,
@@ -51,9 +61,9 @@
         "average_probability": 0.6701
       },
       "70-79%": {
-        "predictions": 11,
-        "hit_rate": 0.5455,
-        "average_probability": 0.7695
+        "predictions": 12,
+        "hit_rate": 0.5,
+        "average_probability": 0.766
       },
       "80-89%": {
         "predictions": 14,
@@ -85,14 +95,43 @@
     },
     "bzzoiro:total_tirs": {
       "60-69%": {
-        "predictions": 4,
-        "hit_rate": 0.5,
-        "average_probability": 0.6676
+        "predictions": 7,
+        "hit_rate": 0.7143,
+        "average_probability": 0.6714
       },
       "70-79%": {
         "predictions": 5,
         "hit_rate": 0.8,
         "average_probability": 0.7243
+      }
+    },
+    "sportapi:tirs_cadres_equipe": {
+      "60-69%": {
+        "predictions": 5,
+        "hit_rate": 0.8,
+        "average_probability": 0.6699
+      },
+      "70-79%": {
+        "predictions": 7,
+        "hit_rate": 1.0,
+        "average_probability": 0.7467
+      },
+      "80-89%": {
+        "predictions": 6,
+        "hit_rate": 0.8333,
+        "average_probability": 0.8421
+      },
+      "90-99%": {
+        "predictions": 4,
+        "hit_rate": 0.5,
+        "average_probability": 0.9683
+      }
+    },
+    "sportapi:total_tirs": {
+      "70-79%": {
+        "predictions": 2,
+        "hit_rate": 1.0,
+        "average_probability": 0.7481
       }
     }
   }
