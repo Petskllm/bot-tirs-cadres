@@ -19,7 +19,7 @@ Les clés sont à conserver dans les secrets GitHub Actions, jamais dans le code
 
 ## Combiné Bzzoiro séparé — 10 matchs
 
-Pour générer uniquement un ticket complémentaire de dix matchs, lance le workflow manuel **Combiné Bzzoiro — 10 matchs** dans GitHub Actions. Il lit les prévisions de l’API Bzzoiro v2 et publie le message dans Telegram. Ce workflow est séparé de **Pronostics Telegram** : il ne modifie pas les sélections, les filtres, le suivi ni les messages habituels du bot tirs cadrés, et il n’utilise aucun fournisseur de secours.
+Après chaque exécution réussie du workflow **Pronostics Telegram**, le workflow distinct **Combiné Bzzoiro — 10 matchs** se lance automatiquement et publie son ticket séparément dans Telegram. Il lit uniquement les prévisions de l’API Bzzoiro v2; il ne modifie pas les sélections, les filtres, le suivi ni les messages habituels du bot tirs cadrés, et il n’utilise aucun fournisseur de secours. Il reste aussi possible de le lancer manuellement dans GitHub Actions.
 
 Le ticket exige dix rencontres distinctes à venir dans les sept prochains jours, avec une prévision récente et au moins 80 % de probabilité pour le marché précis sélectionné. Le bot prend au plus une sélection par rencontre, puis choisit les dix probabilités les plus élevées. Si moins de dix matchs passent ces filtres, il envoie un message indiquant qu’aucun combiné n’a été généré plutôt que de compléter avec des sélections plus faibles. Les cotes bookmaker ne sont pas incluses; le message rappelle que les probabilités ne garantissent pas un résultat.
 
