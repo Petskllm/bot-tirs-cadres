@@ -70,6 +70,51 @@ class BzzoiroAPI:
             offset += len(page_records)
         return found if max_events is None else found[:max_events]
 
+    def list_predictions(
+        self,
+        *,
+        date_from: date | str,
+        date_to: date | str,
+        max_predictions: int | None = 1000,
+    ) -> list[dict[str, Any]]:
+        """Liste les prévisions v2 sur une fenêtre, avec pagination bornée."""
+        params: dict[str, Any] = {
+            "date_from": str(date_from),
+            "date_to": str(date_to),
+            "limit": 200,
+            "offset": 0,
+        }
+        found: list[dict[str, Any]] = []
+        seen_ids: set[str] = set()
+        seen_page_signatures: set[tuple[str, ...]] = set()
+        while max_predictions is None or len(found) < max_predictions:
+            params["limit"] = 200 if max_predictions is None else min(200, max(1, max_predictions - len(found)))
+            page = self.client.get("/predictions/", params=params, ttl_seconds=120)
+            page_records = records(page, "results")
+            if not page_records:
+                break
+            for prediction in page_records:
+                prediction_id = prediction.get("id")
+                if prediction_id is None or str(prediction_id) not in seen_ids:
+                    found.append(prediction)
+                    if prediction_id is not None:
+                        seen_ids.add(str(prediction_id))
+                    if max_predictions is not None and len(found) >= max_predictions:
+                        break
+            if max_predictions is not None and len(found) >= max_predictions:
+                break
+            if not isinstance(page, dict) or not page.get("next"):
+                break
+            signature = tuple(
+                str(item.get("id")) if item.get("id") is not None else repr(item)
+                for item in page_records
+            )
+            if signature in seen_page_signatures:
+                break
+            seen_page_signatures.add(signature)
+            params["offset"] += len(page_records)
+        return found if max_predictions is None else found[:max(0, max_predictions)]
+
     def event_stats(self, event_id: int) -> dict[str, Any]:
         result = self.client.get(f"/events/{int(event_id)}/stats/", ttl_seconds=3600)
         return result if isinstance(result, dict) else {}

@@ -225,6 +225,32 @@ def test_bzzoiro_api_paginates_beyond_the_old_default_cap():
     assert client.offsets == [0, 200, 400]
 
 
+def test_bzzoiro_predictions_paginate_with_a_bounded_limit():
+    class PagedClient:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, path, *, params, ttl_seconds):
+            self.calls.append((path, dict(params), ttl_seconds))
+            offset = params["offset"]
+            end = min(offset + params["limit"], 401)
+            return {
+                "results": [{"id": prediction_id} for prediction_id in range(offset, end)],
+                "next": "more" if end < 401 else None,
+            }
+
+    client = PagedClient()
+    api = BzzoiroAPI(client)
+    predictions = api.list_predictions(
+        date_from=date(2026, 11, 26), date_to=date(2026, 12, 3), max_predictions=401
+    )
+    assert [item["id"] for item in predictions] == list(range(401))
+    assert [(call[1]["offset"], call[1]["limit"]) for call in client.calls] == [
+        (0, 200), (200, 200), (400, 1)
+    ]
+    assert all(call[0] == "/predictions/" and call[2] == 120 for call in client.calls)
+
+
 def test_upcoming_collection_is_unbounded_but_history_keeps_its_configured_limit():
     class RecordingAPI:
         def __init__(self):

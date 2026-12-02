@@ -1,0 +1,45 @@
+name: Combiné Bzzoiro — 10 matchs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-10-match-combo
+  cancel-in-progress: false
+
+jobs:
+  combo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements-dev.txt
+      - name: Vérifier les secrets requis
+        env:
+          BZZOIRO_TOKEN: ${{ secrets.BZZOIRO_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$BZZOIRO_TOKEN" || { echo "Secret BZZOIRO_TOKEN manquant"; exit 1; }
+          test -n "$TELEGRAM_TOKEN" || { echo "Secret TELEGRAM_TOKEN manquant"; exit 1; }
+          test -n "$CHAT_ID" || { echo "Secret CHAT_ID manquant"; exit 1; }
+      - name: Tests hors ligne
+        run: python -m pytest -q
+      - name: Générer puis envoyer uniquement le combiné Bzzoiro
+        env:
+          PYTHONPATH: src
+          BZZOIRO_TOKEN: ${{ secrets.BZZOIRO_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          DRY_RUN: "false"
+        run: python -m bot_tirs_cadres.bzzoiro_combo
