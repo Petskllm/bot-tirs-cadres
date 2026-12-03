@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-02T16:12:35.739855+00:00",
-  "settled_predictions": 138,
+  "generated_at": "2026-12-03T19:23:33.287017+00:00",
+  "settled_predictions": 156,
   "markets": {
     "bzzoiro:cartons_over_3_5": {
-      "predictions": 3,
-      "wins": 3,
-      "hit_rate": 1.0,
-      "average_probability": 0.705,
-      "calibration_gap": 0.295,
-      "brier_score": 0.0884,
-      "log_loss": 0.351,
-      "prevalence_baseline_brier": 0.0,
-      "brier_skill_vs_prevalence": null
+      "predictions": 9,
+      "wins": 7,
+      "hit_rate": 0.7778,
+      "average_probability": 0.7275,
+      "calibration_gap": 0.0502,
+      "brier_score": 0.1812,
+      "log_loss": 0.5501,
+      "prevalence_baseline_brier": 0.1728,
+      "brier_skill_vs_prevalence": -0.0482
     },
     "bzzoiro:cartons_under_3_5": {
       "predictions": 3,
@@ -25,15 +25,15 @@
       "brier_skill_vs_prevalence": -0.5115
     },
     "bzzoiro:cartons_under_4_5": {
-      "predictions": 5,
-      "wins": 3,
-      "hit_rate": 0.6,
-      "average_probability": 0.7531,
-      "calibration_gap": -0.1531,
-      "brier_score": 0.2274,
-      "log_loss": 0.6327,
-      "prevalence_baseline_brier": 0.24,
-      "brier_skill_vs_prevalence": 0.0524
+      "predictions": 7,
+      "wins": 5,
+      "hit_rate": 0.7143,
+      "average_probability": 0.742,
+      "calibration_gap": -0.0277,
+      "brier_score": 0.1857,
+      "log_loss": 0.548,
+      "prevalence_baseline_brier": 0.2041,
+      "brier_skill_vs_prevalence": 0.0898
     },
     "bzzoiro:corners": {
       "predictions": 16,
@@ -47,15 +47,15 @@
       "brier_skill_vs_prevalence": -0.0347
     },
     "bzzoiro:tirs_cadres_equipe": {
-      "predictions": 43,
-      "wins": 27,
-      "hit_rate": 0.6279,
-      "average_probability": 0.8214,
-      "calibration_gap": -0.1934,
-      "brier_score": 0.2292,
-      "log_loss": 0.636,
-      "prevalence_baseline_brier": 0.2336,
-      "brier_skill_vs_prevalence": 0.019
+      "predictions": 47,
+      "wins": 29,
+      "hit_rate": 0.617,
+      "average_probability": 0.8133,
+      "calibration_gap": -0.1963,
+      "brier_score": 0.2354,
+      "log_loss": 0.6507,
+      "prevalence_baseline_brier": 0.2363,
+      "brier_skill_vs_prevalence": 0.004
     },
     "bzzoiro:tirs_cadres_joueur": {
       "predictions": 32,
@@ -69,15 +69,15 @@
       "brier_skill_vs_prevalence": -0.1857
     },
     "bzzoiro:total_tirs": {
-      "predictions": 12,
-      "wins": 9,
-      "hit_rate": 0.75,
-      "average_probability": 0.6935,
-      "calibration_gap": 0.0565,
-      "brier_score": 0.1884,
-      "log_loss": 0.5641,
-      "prevalence_baseline_brier": 0.1875,
-      "brier_skill_vs_prevalence": -0.0046
+      "predictions": 18,
+      "wins": 11,
+      "hit_rate": 0.6111,
+      "average_probability": 0.7059,
+      "calibration_gap": -0.0948,
+      "brier_score": 0.2508,
+      "log_loss": 0.6989,
+      "prevalence_baseline_brier": 0.2377,
+      "brier_skill_vs_prevalence": -0.0553
     },
     "sportapi:tirs_cadres_equipe": {
       "predictions": 22,
