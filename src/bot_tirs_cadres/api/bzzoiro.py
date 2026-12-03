@@ -115,31 +115,6 @@ class BzzoiroAPI:
             params["offset"] += len(page_records)
         return found if max_predictions is None else found[:max(0, max_predictions)]
 
-    def event_odds(self, event_id: int) -> list[dict[str, Any]]:
-        """Récupère les cotes pré-match de consensus pour une rencontre."""
-        params: dict[str, Any] = {
-            "event_id": int(event_id),
-            "is_live": "false",
-            "limit": 200,
-            "offset": 0,
-        }
-        found: list[dict[str, Any]] = []
-        seen_pages: set[tuple[str, ...]] = set()
-        while True:
-            page = self.client.get("/odds/", params=params, ttl_seconds=180)
-            page_records = records(page, "results", "odds")
-            if not page_records:
-                break
-            found.extend(page_records)
-            if not isinstance(page, dict) or not page.get("next"):
-                break
-            signature = tuple(repr(item) for item in page_records)
-            if signature in seen_pages:
-                break
-            seen_pages.add(signature)
-            params["offset"] += len(page_records)
-        return found
-
     def event_stats(self, event_id: int) -> dict[str, Any]:
         result = self.client.get(f"/events/{int(event_id)}/stats/", ttl_seconds=3600)
         return result if isinstance(result, dict) else {}

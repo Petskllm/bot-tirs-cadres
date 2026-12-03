@@ -251,32 +251,6 @@ def test_bzzoiro_predictions_paginate_with_a_bounded_limit():
     assert all(call[0] == "/predictions/" and call[2] == 120 for call in client.calls)
 
 
-def test_bzzoiro_event_odds_fetch_consensus_pre_match_pages():
-    class PagedClient:
-        def __init__(self):
-            self.calls = []
-
-        def get(self, path, *, params, ttl_seconds):
-            self.calls.append((path, dict(params), ttl_seconds))
-            offset = params["offset"]
-            end = min(offset + 200, 201)
-            return {
-                "results": [
-                    {"id": quote_id, "decimal_odds": 1.25}
-                    for quote_id in range(offset, end)
-                ],
-                "next": "more" if end < 201 else None,
-            }
-
-    client = PagedClient()
-    api = BzzoiroAPI(client)
-    quotes = api.event_odds(987)
-    assert len(quotes) == 201
-    assert [(call[1]["offset"], call[1]["limit"]) for call in client.calls] == [(0, 200), (200, 200)]
-    assert all(call[0] == "/odds/" and call[1]["event_id"] == 987 for call in client.calls)
-    assert all(call[1]["is_live"] == "false" and call[2] == 180 for call in client.calls)
-
-
 def test_upcoming_collection_is_unbounded_but_history_keeps_its_configured_limit():
     class RecordingAPI:
         def __init__(self):
