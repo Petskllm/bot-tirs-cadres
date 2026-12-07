@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:51:39.441646+00:00",
+  "generated_at": "2026-12-07T19:46:03.213243+00:00",
   "markets": {
     "bzzoiro:cartons_over_3_5": {
       "60-69%": {
@@ -27,9 +27,9 @@
     },
     "bzzoiro:cartons_under_4_5": {
       "60-69%": {
-        "predictions": 1,
-        "hit_rate": 0.0,
-        "average_probability": 0.6671
+        "predictions": 2,
+        "hit_rate": 0.5,
+        "average_probability": 0.668
       },
       "70-79%": {
         "predictions": 5,
@@ -44,9 +44,9 @@
     },
     "bzzoiro:corners": {
       "60-69%": {
-        "predictions": 7,
-        "hit_rate": 0.5714,
-        "average_probability": 0.6758
+        "predictions": 8,
+        "hit_rate": 0.5,
+        "average_probability": 0.6736
       },
       "70-79%": {
         "predictions": 9,
@@ -61,9 +61,9 @@
         "average_probability": 0.6701
       },
       "70-79%": {
-        "predictions": 16,
-        "hit_rate": 0.5,
-        "average_probability": 0.7561
+        "predictions": 17,
+        "hit_rate": 0.5294,
+        "average_probability": 0.7541
       },
       "80-89%": {
         "predictions": 14,
@@ -95,9 +95,9 @@
     },
     "bzzoiro:total_tirs": {
       "60-69%": {
-        "predictions": 7,
-        "hit_rate": 0.7143,
-        "average_probability": 0.6714
+        "predictions": 9,
+        "hit_rate": 0.5556,
+        "average_probability": 0.6682
       },
       "70-79%": {
         "predictions": 11,
@@ -112,9 +112,9 @@
         "average_probability": 0.6699
       },
       "70-79%": {
-        "predictions": 7,
+        "predictions": 8,
         "hit_rate": 1.0,
-        "average_probability": 0.7467
+        "average_probability": 0.7452
       },
       "80-89%": {
         "predictions": 6,
@@ -128,6 +128,11 @@
       }
     },
     "sportapi:total_tirs": {
+      "60-69%": {
+        "predictions": 1,
+        "hit_rate": 1.0,
+        "average_probability": 0.6739
+      },
       "70-79%": {
         "predictions": 2,
         "hit_rate": 1.0,
