@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:41:52.095426+00:00",
+  "generated_at": "2026-12-09T16:22:59.110753+00:00",
   "markets": {
     "bzzoiro:cartons_over_3_5": {
       "60-69%": {
@@ -44,9 +44,9 @@
     },
     "bzzoiro:corners": {
       "60-69%": {
-        "predictions": 8,
-        "hit_rate": 0.5,
-        "average_probability": 0.6736
+        "predictions": 10,
+        "hit_rate": 0.6,
+        "average_probability": 0.6739
       },
       "70-79%": {
         "predictions": 9,

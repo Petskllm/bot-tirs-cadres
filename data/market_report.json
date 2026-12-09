@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T18:41:52.095426+00:00",
-  "settled_predictions": 163,
+  "generated_at": "2026-12-09T16:22:59.110753+00:00",
+  "settled_predictions": 165,
   "markets": {
     "bzzoiro:cartons_over_3_5": {
       "predictions": 9,
@@ -36,15 +36,15 @@
       "brier_skill_vs_prevalence": 0.0601
     },
     "bzzoiro:corners": {
-      "predictions": 17,
-      "wins": 10,
-      "hit_rate": 0.5882,
-      "average_probability": 0.7165,
-      "calibration_gap": -0.1283,
-      "brier_score": 0.2537,
-      "log_loss": 0.7032,
-      "prevalence_baseline_brier": 0.2422,
-      "brier_skill_vs_prevalence": -0.0475
+      "predictions": 19,
+      "wins": 12,
+      "hit_rate": 0.6316,
+      "average_probability": 0.7122,
+      "calibration_gap": -0.0806,
+      "brier_score": 0.2382,
+      "log_loss": 0.6705,
+      "prevalence_baseline_brier": 0.2327,
+      "brier_skill_vs_prevalence": -0.0235
     },
     "bzzoiro:tirs_cadres_equipe": {
       "predictions": 48,
