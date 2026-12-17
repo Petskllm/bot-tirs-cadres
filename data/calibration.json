@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:27:58.989240+00:00",
+  "generated_at": "2026-12-17T16:26:29.516513+00:00",
   "markets": {
     "bzzoiro:cartons_over_3_5": {
       "60-69%": {
@@ -32,9 +32,9 @@
         "average_probability": 0.668
       },
       "70-79%": {
-        "predictions": 6,
-        "hit_rate": 0.6667,
-        "average_probability": 0.7303
+        "predictions": 8,
+        "hit_rate": 0.75,
+        "average_probability": 0.7283
       },
       "80-89%": {
         "predictions": 1,
@@ -95,9 +95,9 @@
     },
     "bzzoiro:total_tirs": {
       "60-69%": {
-        "predictions": 9,
-        "hit_rate": 0.5556,
-        "average_probability": 0.6682
+        "predictions": 11,
+        "hit_rate": 0.6364,
+        "average_probability": 0.6708
       },
       "70-79%": {
         "predictions": 12,
