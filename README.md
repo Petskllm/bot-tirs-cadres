@@ -23,6 +23,18 @@ Les sélections envoyées sont inscrites dans `data/predictions.jsonl`, dont les
 
 Une sélection identique envoyée lors de deux exécutions différentes est enregistrée pour chacune, afin de garder un historique fidèle des runs. Les pronostics récents ne sont pas réglés trop tôt.
 
+## Nouvelles fonctionnalités d'analyse (développement récent)
+
+- **Ensemble API‑xG** : `probability.ensemble(p_api, p_xg, w)` permet de combiner la proba du modèle API‑Football avec une estimation xG. Le poids `w` peut être ajusté via la variable d’environnement `ENSEMBLE_WEIGHT` (par défaut 0,6).
+- **Calibration des probabilités** : les fonctions `fit_calibrator` et `calibrate_probability` de `probability.py` entraînent un calibrateur isotonic et l’appliquent pour réduire le gap de calibration. Le calibrateur est stocké dans `probability_calibrator.joblib` et peut être rechargé à chaque lancement.
+- **Seuils optimaux** : `model_rules.optimal_threshold(y_true, probs)` retourne le seuil qui maximise le statistic de Youden (équilibre sensibilité/spécificité). Utile pour affiner la génération de tickets.
+- **Seuil sensible au coût** : `model_rules.cost_aware_threshold(y_true, probs, cost_fp, cost_fn)` choisi le seuil qui minimise le coût attendu selon votre stratégie de bankroll.
+- **Edge et mise Kelly** : `model_rules.edge_and_stake(prob, odd, bankroll)` calcule l’edge (probabilité × cote − 1) et propose une mise Kelly. N’utilisez que les matchs avec `edge > 0`.
+- **Buffer rolling d’équipe** : la classe `RollingBuffer` conserve les dernières moyennes/variances d’une équipe ; `select_team_sot_with_buffer` l’utilise pour des prédictions plus stables en tenant compte de la forme récente.
+- **Fichier `.env.example`** : référence les variables d’environnement nécessaires (clé API, poids ensemble, cote minimale).
+
+Ces ajouts visent à rendre les pronostics plus précis, plus robustes face aux variations de forme et à mieux aligner les mises sur la valeur mathématique.
+
 ## Tests automatiques
 
 Les tests hors ligne s’exécutent automatiquement à chaque push ou pull request vers `main`. Ils n’envoient aucun message Telegram et ne font aucun appel aux fournisseurs.
