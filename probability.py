@@ -98,3 +98,37 @@ def score_probabilities(rows: list[dict]) -> dict:
         "prevalence_baseline_brier": round(baseline_brier, 4),
         "brier_skill_vs_prevalence": round(1 - brier / baseline_brier, 4) if baseline_brier > 0 else None,
     }
+
+
+# --- Améliorations d'analyse ---
+
+def ensemble(p_api: float, p_xg: float, w: float = 0.6) -> float:
+    """Retourne une probabilité combinée (pondération simple entre API et xG)."""
+    return w * p_api + (1 - w) * p_xg
+
+
+def fit_calibrator(preds: list, obs: list, calibrator_path: str = "probability_calibrator.joblib") -> bool:
+    """Entraîne un calibrateur isotonic et le sauvegarde. Retourne True si succès."""
+    try:
+        import joblib
+        import numpy as np
+        from sklearn.calibration import CalibratedClassifierCalibration
+
+        cal = CalibratedClassifierCalibration(isotonic=True)
+        cal.fit(np.array(preds).reshape(-1, 1), np.array(obs))
+        joblib.dump(cal, calibrator_path)
+        return True
+    except Exception:
+        return False
+
+
+def calibrate_probability(prob: float, calibrator_path: str = "probability_calibrator.joblib") -> float:
+    """Applique un calibrateur si disponible, sinon renvoie la proba brute."""
+    try:
+        import joblib
+        import numpy as np
+
+        cal = joblib.load(calibrator_path)
+        return float(cal.predict_proba(np.array([prob]).reshape(1, -1))[0, 1])
+    except Exception:
+        return prob
