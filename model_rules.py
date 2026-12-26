@@ -1,4 +1,5 @@
-"""Règles de sélection partagées par le bot et son backtest."""
+"""Règles de sélection partagées par le bot et son backtest.
+
 
 
 MIN_PUBLISH_ODDS = 1.40
@@ -176,3 +177,81 @@ def select_player_sot(profile, line_probabilities):
     if probability_15 >= PLAYER_OVER_15_MIN_PROBABILITY and hit_rate >= PLAYER_OVER_15_MIN_HIT_RATE:
         return 1.5, probability_15
     return None
+
+
+# --- Nouvelles fonctions d'analyse ---
+
+
+class RollingBuffer:
+    """Circular buffer pour garder les dernières N stats d'une équipe."""
+
+    def __init__(self, size: int):
+        self.size = size
+        self.buf = []
+
+    def add(self, item: dict):
+        """Ajoute un dictionnaire de stats (ex. {'average': ..., 'variance': ...})."""
+        self.buf = (self.buf + [item])[-self.size :]
+
+    def avg(self, key: str) -> float:
+        """Retourne la moyenne d'une clé sur les éléments en buffer."""
+        if not self.buf:
+            return 0.0
+        return sum(getattr(item, key, item.get(key, 0)) for item in self.buf) / len(self.buf)
+
+
+def optimal_threshold(y_true, probs, pos_label=1):
+    """Retourne le seuil qui maximise le statistic de Youden (J = TPR + TNR - 1)."""
+    from sklearn.metrics import roc_curve
+
+    fpr, tpr, thresholds = roc_curve(y_true, probs, pos_label=pos_label)
+    youden = tpr - fpr
+    idx = youden.argmax()
+    return thresholds[idx], thresholds
+
+
+def cost_aware_threshold(y_true, probs, cost_fp=1, cost_fn=3, pos_label=1):
+    """Retourne le seuil qui minimise le coût attendu FP*cost_fp + FN*cost_fn."""
+    from sklearn.metrics import precision_recall_curve
+
+    prec, rec, thr = precision_recall_curve(y_true, probs, pos_label=pos_label)
+    # attendu = FP * cost_fp + FN * cost_fn
+    # FP = (1 - rec) * P (positives) mais on utilise proportionnelle:
+    # On minimise cost = cost_fp * (1 - prec) + cost_fn * (1 - rec)
+    # On peut simplement minimiser la somme pondérée.
+    expected_cost = cost_fp * (1 - prec) + cost_fn * (1 - rec)
+    idx = expected_cost.argmin()
+    return thr[idx], thr
+
+
+def edge_and_stake(prob: float, odd: float, bankroll: float = 100.0) -> tuple[float, float]:
+    """Calcule l'edge (prob*odd - 1) et la mise Kelly suggérée.
+
+    Retourne (edge, kelly_stake). Si edge <= 0, stake est 0.
+    """
+    b = odd - 1.0
+    p = prob
+    q = 1.0 - p
+    edge = p * odd - 1.0
+    if edge <= 0:
+        return edge, 0.0
+    # Kelly: f = (bp - q) / b
+    kelly_frac = (b * p - q) / b if b != 0 else 0.0
+    kelly_stake = max(0.0, min(kelly_frac * bankroll, bankroll))
+    return edge, kelly_stake
+
+
+def select_team_sot_with_buffer(profile, line_probabilities, buffer: RollingBuffer, min_samples=0):
+    """Version de select_team_sot qui intègre un buffer rolling des stats d'équipe."""
+    # On peut mettre à jour le buffer avec la profile courante avant calcul
+    if isinstance(profile, dict):
+        buffer.add(profile)
+    # Utilise les moyennes glissantes si le buffer a assez d'échantillons
+    samples = buffer.buf[-1].get("samples", profile.get("samples", 0)) if buffer.buf else profile.get("samples", 0)
+    avg = buffer.avg("average") if buffer.buf else profile.get("average", 0)
+    var = buffer.avg("variance") if buffer.buf else profile.get("variance", 0)
+    return select_team_sot(
+        {"average": avg, "variance": var, "samples": samples},
+        line_probabilities,
+        min_samples,
+    )
