@@ -1,5 +1,4 @@
-"""Règles de sélection partagées par le bot et son backtest.
-
+"""Règles de sélection partagées par le bot et son backtest."""
 
 
 MIN_PUBLISH_ODDS = 1.40
@@ -16,7 +15,6 @@ PLAYER_OVER_15_MIN_HIT_RATE = 0.40
 CARDS_LINES = (3.5, 4.5)
 CARDS_MIN_SAMPLES = 6
 CARDS_MIN_PROBABILITY = 0.65
-"""
 
 
 def is_confirmed_lineup(availability):
