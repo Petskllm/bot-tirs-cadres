@@ -16,6 +16,7 @@ PLAYER_OVER_15_MIN_HIT_RATE = 0.40
 CARDS_LINES = (3.5, 4.5)
 CARDS_MIN_SAMPLES = 6
 CARDS_MIN_PROBABILITY = 0.65
+"""
 
 
 def is_confirmed_lineup(availability):
@@ -197,7 +198,7 @@ class RollingBuffer:
         """Retourne la moyenne d'une clé sur les éléments en buffer."""
         if not self.buf:
             return 0.0
-        return sum(getattr(item, key, item.get(key, 0)) for item in self.buf) / len(self.buf)
+        return sum(item.get(key, 0) for item in self.buf) / len(self.buf)
 
 
 def optimal_threshold(y_true, probs, pos_label=1):
